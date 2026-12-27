@@ -5,7 +5,7 @@ from hashlib import sha256
 base=Path(__file__).resolve().parents[1]
 os.chdir(base/'lean')
 os.environ.update(LEAN_NUM_THREADS='1',OMP_NUM_THREADS='1')
-modules='Core61 GSpec Reduce61 Graph61 Cycle61 Bridge61 Orbit61 Lift61 Finish61 Final61'.split()
+modules='Core61 GSpec Reduce61 Graph61 Cycle61 Bridge61 Orbit61 Lift61 Finish61 Final61 Original61 Cover61 Probe61'.split()
 assert set(modules)=={f.stem for f in Path().glob('*.lean')}
 lib=Path('.lake/build/lib/lean')
 assert not lib.exists(), "Start in a fresh project checkout with the dependencies ready."

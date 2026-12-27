@@ -1,4 +1,6 @@
-import Final61
+import Original61
+import Cover61
+import Probe61
 example : Uni61.Claim := Uni61.unicyclic
 #check @Uni61.Chain
 #print axioms Uni61.Chain
@@ -20,6 +22,8 @@ example : Uni61.Claim := Uni61.unicyclic
 #print axioms Uni61.Opt
 #check @Uni61.Dense
 #print axioms Uni61.Dense
+#check @Geometry.cover
+#print axioms Geometry.cover
 #check @Uni61.cost_split
 #print axioms Uni61.cost_split
 #check @Uni61.cycleOpt
@@ -104,6 +108,58 @@ example : Uni61.Claim := Uni61.unicyclic
 #print axioms Uni61.active
 #check @Uni61.splitExact
 #print axioms Uni61.splitExact
+#check @Original.Label
+#print axioms Original.Label
+#check @Original.Feasible
+#print axioms Original.Feasible
+#check @Original.wt
+#print axioms Original.wt
+#check @Original.Minimum
+#print axioms Original.Minimum
+#check @Original.bounded
+#print axioms Original.bounded
+#check @Original.bridge
+#print axioms Original.bridge
+#check @Original.minimum
+#print axioms Original.minimum
+#check @Original.backtranslate
+#print axioms Original.backtranslate
+#check @Probe.V
+#print axioms Probe.V
+#check @Probe.pt
+#print axioms Probe.pt
+#check @Probe.adj
+#print axioms Probe.adj
+#check @Probe.symm
+#print axioms Probe.symm
+#check @Probe.loopless
+#print axioms Probe.loopless
+#check @Probe.cycle
+#print axioms Probe.cycle
+#check @Probe.conn
+#print axioms Probe.conn
+#check @Probe.two
+#print axioms Probe.two
+#check @Probe.goodClosed
+#print axioms Probe.goodClosed
+#check @Probe.sparse
+#print axioms Probe.sparse
+#check @Probe.optimal
+#print axioms Probe.optimal
+#check @Probe.closed_error
+#print axioms Probe.closed_error
+#check @Probe.positive
+#print axioms Probe.positive
+#check @Probe.dense
+#print axioms Probe.dense
+#check @Probe.allEdges
+#print axioms Probe.allEdges
+#check @Probe.unique
+#print axioms Probe.unique
+#check @Probe.merged
+#print axioms Probe.merged
+#check @Probe.sameRun
+#print axioms Probe.sameRun
 #check @Uni61.Elim.put
 #print axioms Uni61.Elim.put
 #check @Uni61.Elim.sum_put
