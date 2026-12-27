@@ -1,0 +1,52 @@
+leanchecker --verbose Core61
+replaying Core61
+
+exit 0
+leanchecker --verbose GSpec
+replaying GSpec
+
+exit 0
+leanchecker --verbose Reduce61
+replaying Reduce61
+
+exit 0
+leanchecker --verbose Graph61
+replaying Graph61
+
+exit 0
+leanchecker --verbose Cycle61
+replaying Cycle61
+
+exit 0
+leanchecker --verbose Bridge61
+replaying Bridge61
+
+exit 0
+leanchecker --verbose Orbit61
+replaying Orbit61
+
+exit 0
+leanchecker --verbose Lift61
+replaying Lift61
+
+exit 0
+leanchecker --verbose Finish61
+replaying Finish61
+
+exit 0
+leanchecker --verbose Final61
+replaying Final61
+
+exit 0
+leanchecker --verbose Original61
+replaying Original61
+
+exit 0
+leanchecker --verbose Cover61
+replaying Cover61
+
+exit 0
+leanchecker --verbose Probe61
+replaying Probe61
+
+exit 0

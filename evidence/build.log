@@ -1,0 +1,800 @@
+$ git --no-optional-locks -C .lake/packages/mathlib rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/mathlib status --porcelain -uno
+exit 0 seconds 0.007
+$ git --no-optional-locks -C .lake/packages/plausible rev-parse HEAD
+b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/plausible status --porcelain -uno
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/LeanSearchClient rev-parse HEAD
+5f4d51b81cbd3f6b32b156bfad9056621a040404
+exit 0 seconds 0.001
+$ git --no-optional-locks -C .lake/packages/LeanSearchClient status --porcelain -uno
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/importGraph rev-parse HEAD
+16f02aa7642864af59f1ff0e384a015994db9118
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/importGraph status --porcelain -uno
+exit 0 seconds 0.001
+$ git --no-optional-locks -C .lake/packages/proofwidgets rev-parse HEAD
+4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+exit 0 seconds 0.001
+$ git --no-optional-locks -C .lake/packages/proofwidgets status --porcelain -uno
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/aesop rev-parse HEAD
+3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+exit 0 seconds 0.001
+$ git --no-optional-locks -C .lake/packages/aesop status --porcelain -uno
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/Qq rev-parse HEAD
+92c15be17b7caf78c2ad767ec40f89052d908d81
+exit 0 seconds 0.001
+$ git --no-optional-locks -C .lake/packages/Qq status --porcelain -uno
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/batteries rev-parse HEAD
+4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+exit 0 seconds 0.002
+$ git --no-optional-locks -C .lake/packages/batteries status --porcelain -uno
+exit 0 seconds 0.003
+$ git --no-optional-locks -C .lake/packages/Cli rev-parse HEAD
+6130a47896ce867c6a4a55373441e59e565bad0f
+exit 0 seconds 0.001
+$ git --no-optional-locks -C .lake/packages/Cli status --porcelain -uno
+exit 0 seconds 0.002
+$ lake env printenv LEAN_PATH
+exit 0 seconds 1.243
+$ lean --version
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0 seconds 0.031
+$ lake --version
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+exit 0 seconds 0.036
+daca8c5a27f06c5d1181ea00e1250458199beef524ca861041bcc27bef735eef Core61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Core61.olean Core61.lean
+exit 0 seconds 0.71
+82d08b4772464f38e435b8944ccc992bb7fd8d12781c3c8dce79f03bc5e48e57 GSpec.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/GSpec.olean GSpec.lean
+exit 0 seconds 0.69
+13310f2900098d1f7de4a342d06bffe60c810062d2509c30310c38a9fee20fb9 Reduce61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Reduce61.olean Reduce61.lean
+exit 0 seconds 2.439
+c130a35bcae4c95d02050f46ee90717cc0549bf5c4528d865caad8275e0baa17 Graph61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Graph61.olean Graph61.lean
+exit 0 seconds 1.233
+$ lean -j1 -DwarningAsError=true --stdin
+@Uni61.Segment : {V : Type} → (V → V → Prop) → ℕ → (ℕ → V) → Prop
+'_private._stdin.0.Uni61.Segment' does not depend on any axioms
+@Uni61.close_edge : ∀ {V : Type} {G : V → V → Prop} {p : ℕ → V},
+  Uni61.Only G p →
+    ∀ {m : ℕ} {q : ℕ → V}, Uni61.Segment G m q → ∀ {j : ℕ}, j + 2 ≤ m → G (q m) (q j) → Uni61.EdgeRing p (q m) (q j)
+'_private._stdin.0.Uni61.close_edge' depends on axioms: [propext, Quot.sound]
+@Uni61.ring_segment : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V},
+  Uni61.Ring G n p → ∀ (s m : ℕ), s ≤ n → m < n → Uni61.Segment G m fun i => p (s + i)
+'_private._stdin.0.Uni61.ring_segment' depends on axioms: [propext]
+@Uni61.edge_ordered : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V},
+  Uni61.Ring G n p → Uni61.Only G p → ∀ {i j : ℕ}, i < j → j < n → G (p j) (p i) → Uni61.EdgeRing p (p j) (p i)
+'_private._stdin.0.Uni61.edge_ordered' depends on axioms: [propext, Quot.sound]
+@Uni61.segment_push : ∀ {V : Type} {G : V → V → Prop} {m : ℕ} {q : ℕ → V},
+  Uni61.Segment G m q →
+    ∀ {v : V}, G (q m) v → (∀ i ≤ m, q i ≠ v) → ∃ f, Uni61.Segment G (m + 1) f ∧ (∀ i ≤ m, f i = q i) ∧ f (m + 1) = v
+'_private._stdin.0.Uni61.segment_push' depends on axioms: [propext, Quot.sound]
+@Uni61.ring_at : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V},
+  Uni61.Ring G n p → ∀ (i : ℕ), Uni61.OnRing n p (p i)
+'_private._stdin.0.Uni61.ring_at' depends on axioms: [propext, Quot.sound]
+@Uni61.ring_left : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V},
+  Uni61.Ring G n p → ∀ {a b : V}, Uni61.EdgeRing p a b → Uni61.OnRing n p a
+'_private._stdin.0.Uni61.ring_left' depends on axioms: [propext, Quot.sound]
+@Uni61.fresh : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V},
+  (∀ (a : V), ¬G a a) →
+    Uni61.Ring G n p →
+      Uni61.Only G p →
+        ∀ {m : ℕ} {q : ℕ → V},
+          Uni61.Segment G m q → ¬Uni61.OnRing n p (q m) → ∀ {v : V}, G (q m) v → v ≠ q (m - 1) → ∀ i ≤ m, q i ≠ v
+'_private._stdin.0.Uni61.fresh' depends on axioms: [propext, Quot.sound]
+@Uni61.Escape : {V : Type} → [DecidableEq V] → (V → V → Prop) → ℕ → (ℕ → V) → Finset V → ℕ → (ℕ → V) → Prop
+'_private._stdin.0.Uni61.Escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.grow : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V} [inst : DecidableEq V] {U : Finset V}
+  [inst_1 : DecidableRel G],
+  (∀ (a : V), ¬G a a) →
+    Uni61.Ring G n p →
+      Uni61.Only G p →
+        (∀ r ∈ U, 2 ≤ (Uni61.nb G U r).card) →
+          ∀ {m : ℕ} {q : ℕ → V}, Uni61.Escape G n p U m q → ∃ f, Uni61.Escape G n p U (m + 1) f
+'_private._stdin.0.Uni61.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.impossible_escape : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V} [inst : DecidableEq V] {U : Finset V}
+  [inst_1 : DecidableRel G],
+  (∀ (a : V), ¬G a a) →
+    Uni61.Ring G n p →
+      Uni61.Only G p → (∀ r ∈ U, 2 ≤ (Uni61.nb G U r).card) → ∀ {m : ℕ} {q : ℕ → V}, Uni61.Escape G n p U m q → False
+'_private._stdin.0.Uni61.impossible_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.escape_from_ring : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V} [inst : DecidableEq V] {U : Finset V},
+  (∀ (a b : V), G a b → G b a) →
+    Uni61.Ring G n p →
+      ∀ {x y : V}, x ∈ U → ¬Uni61.OnRing n p x → Uni61.OnRing n p y → G x y → ∃ f, Uni61.Escape G n p U n f
+'_private._stdin.0.Uni61.escape_from_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 1.221
+2dcd8d3a4e1763fc9ea56a0df3f374d679b7e76ac847d9a96b0ebd1f89d0b047 Cycle61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Cycle61.olean Cycle61.lean
+exit 0 seconds 1.132
+$ lean -j1 -DwarningAsError=true --stdin
+Uni61.zig : ℕ → ℕ → ℕ
+'_private._stdin.0.Uni61.zig' does not depend on any axioms
+Uni61.zig_pair : ∀ (k i : ℕ), Uni61.zig k i + Uni61.zig k (i + 1) = k
+'_private._stdin.0.Uni61.zig_pair' depends on axioms: [propext, Quot.sound]
+Uni61.zig_bounds : ∀ (k i : ℕ), Uni61.zig k i ≤ k ∧ k ≤ Uni61.zig k i + Uni61.zig k 0
+'_private._stdin.0.Uni61.zig_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.zig_sum : ∀ (m k : ℕ), ∑ i ∈ Finset.range m, Uni61.zig k i = (m * k + 1) / 2
+'_private._stdin.0.Uni61.zig_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.path_bound : ∀ (n k : ℕ) (f : ℕ → ℕ),
+  (∀ i < n, k ≤ f i + f (i + 1)) → n * k + f 0 + f n ≤ 2 * ∑ i ∈ Finset.range (n + 1), f i
+'_private._stdin.0.Uni61.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.circ_bound : ∀ (m k : ℕ) (f : ℕ → ℕ),
+  2 ≤ m → (∀ i < m, k ≤ f i + f ((i + 1) % m)) → (m * k + 1) / 2 ≤ ∑ i ∈ Finset.range m, f i
+'_private._stdin.0.Uni61.circ_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.zig_extend : ∀ {V : Type} [DecidableEq V] (m : ℕ) (a : ℕ → V),
+  (∀ i < m, ∀ j < m, a i = a j → i = j) → ∀ (k : ℕ), ∃ x, ∀ i < m, x (a i) = Uni61.zig k i
+'_private._stdin.0.Uni61.zig_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.zig_works : ∀ {V : Type} (m : ℕ) (a : ℕ → V),
+  2 ≤ m → ∀ (k : ℕ) (x : V → ℕ), (∀ i < m, x (a i) = Uni61.zig k i) → Uni61.Circ m a k x
+'_private._stdin.0.Uni61.zig_works' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 1.193
+30b02a3d013b6530f03957d762e610a822ee12ed413723f9dc0520be0c4fbcff Bridge61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Bridge61.olean Bridge61.lean
+exit 0 seconds 0.887
+853d00cd21935e74937786e0dce745e453f4dd04996453490143cd229399e43a Orbit61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Orbit61.olean Orbit61.lean
+exit 0 seconds 0.918
+b1d027e6bc0639d977591b60a4dbae4aee93abd4bb566f942d6a89b4468849f8 Lift61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Lift61.olean Lift61.lean
+exit 0 seconds 1.309
+07002227a168ea26a13645bca983ee7e493038437a71b5bcabacd31e1a1cb15d Finish61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Finish61.olean Finish61.lean
+exit 0 seconds 0.822
+$ lean -j1 -DwarningAsError=true --stdin
+@Uni61.min_weight_unique : ∀ {V : Type} [inst : Fintype V] {G : V → V → Prop} [inst_1 : DecidableRel G] {k u v : ℕ},
+  Uni61.Opt G Finset.univ Finset.univ k u → Uni61.Opt G Finset.univ Finset.univ k v → u = v
+'_private._stdin.0.Uni61.min_weight_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 seconds 0.898
+b953bfb8bbf73d6dff9543efd377afe42d1eec8b3f83965d22a647a11955d363 Final61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Final61.olean Final61.lean
+exit 0 seconds 0.951
+153f763f44e9a48920ca1642b74b9a23f88ea2977c37db7880e422653b028ad4 Original61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Original61.olean Original61.lean
+exit 0 seconds 0.793
+e3656f9cf61cb6941e412419ed7446a0269e4d02bfa04ba9fc7f948c32084d4d Cover61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Cover61.olean Cover61.lean
+exit 0 seconds 0.803
+7a29dda5f809565ebeaf9238509051ff402c152dcf522289155c68b814598e47 Probe61.lean
+$ lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/Probe61.olean Probe61.lean
+exit 0 seconds 1.106
+$ lean -j1 -DwarningAsError=true --stdin
+@Uni61.Chain : {V : Type} → (ℕ → V) → Finset V → ℕ → (V → ℕ) → Prop
+'Uni61.Chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.shiftEq : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V},
+  Uni61.Ring G n p → ∀ {i j : ℕ}, p i = p j → ∀ (d : ℕ), p (i + d) = p (j + d)
+'Uni61.shiftEq' depends on axioms: [propext]
+@Uni61.plusPeriod : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V}, Uni61.Ring G n p → ∀ (i : ℕ), p (i + n) = p i
+'Uni61.plusPeriod' depends on axioms: [propext]
+@Uni61.noSkip : ∀ {V : Type} {G : V → V → Prop} {n : ℕ} {p : ℕ → V}, Uni61.Ring G n p → ∀ (i : ℕ), p i ≠ p (i + 2)
+'Uni61.noSkip' depends on axioms: [propext, Quot.sound]
+@Uni61.twoNbr : ∀ {V : Type} [inst : DecidableEq V] {G : V → V → Prop} [inst_1 : DecidableRel G] {n : ℕ} {p : ℕ → V}
+  {R C : Finset V},
+  Uni61.Ring G n p →
+    (∀ a ∈ R, ∀ b ∈ C, G a b → Uni61.EdgeRing p a b) →
+      (∀ a ∈ R, 2 ≤ (Uni61.nb G C a).card) → ∀ (i : ℕ), p (i + 1) ∈ R → Uni61.nb G C (p (i + 1)) = {p i, p (i + 2)}
+'Uni61.twoNbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.proj : ∀ {V : Type} [inst : DecidableEq V] {G : V → V → Prop} [inst_1 : DecidableRel G] {n : ℕ} {p : ℕ → V}
+  {R C : Finset V},
+  Uni61.Ring G n p →
+    Uni61.Dense G R C →
+      (∀ a ∈ R ∪ C, Uni61.OnRing n p a) →
+        (∀ (a b : V), Uni61.OnRing n p a → Uni61.OnRing n p b → G a b → Uni61.EdgeRing p a b) →
+          (∀ (i : ℕ), p i ∈ C ↔ p (i + 2) ∈ C) ∧ ∀ (k : ℕ) (x : V → ℕ), Uni61.Good G R C k x ↔ Uni61.Chain p C k x
+'Uni61.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.nb : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → V → Finset V
+'Uni61.nb' depends on axioms: [propext, Quot.sound]
+@Uni61.Good : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → ℕ → (V → ℕ) → Prop
+'Uni61.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Opt : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → ℕ → ℕ → Prop
+'Uni61.Opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Dense : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Prop
+'Uni61.Dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Geometry.cover : ∀ {V : Type} [inst : LinearOrder V] [inst_1 : Fintype V] {G : V → V → Prop} [inst_2 : DecidableRel G]
+  {n : ℕ} {p : ℕ → V} (hs : ∀ (a b : V), G a b → G b a),
+  (∀ (a : V), ¬G a a) →
+    ∀ (hc : Uni61.Connected G) (hr : Uni61.UniqueRing G n p),
+      have z := Uni61.Elim.plan G hs Finset.univ Finset.univ ⋯;
+      have R := z.rows;
+      have C := z.cols;
+      (∀ a ∈ R ∪ C, Uni61.OnRing n p a) ∧
+        (∀ (i : ℕ), p i ∈ C ↔ p (i + 1) ∈ R) ∧
+          (∀ (i : ℕ), p i ∈ C ↔ p (i + 2) ∈ C) ∧
+            (∀ (i : ℕ), p (i + 1) ∈ R → Uni61.nb G C (p (i + 1)) = {p i, p (i + 2)}) ∧
+              (∀ (i : ℕ), p (i + 1) ∈ C → Uni61.nb G R (p (i + 1)) = {p i, p (i + 2)}) ∧ (R = ∅ ↔ C = ∅)
+'Geometry.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.cost_split : ∀ (m k : ℕ), (m * k + 1) / 2 + m % 2 * (k / 2) = k * ((m + 1) / 2)
+'Uni61.cost_split' depends on axioms: [propext, Quot.sound]
+@Uni61.cycleOpt : ∀ {V : Type} [inst : DecidableEq V] (m : ℕ) (a : ℕ → V),
+  2 ≤ m →
+    (∀ i < m, ∀ j < m, a i = a j → i = j) →
+      ∀ (k : ℕ),
+        (∃ x, Uni61.Circ m a k x ∧ ∑ c ∈ Finset.image a (Finset.range m), x c = (m * k + 1) / 2) ∧
+          ∀ (x : V → ℕ), Uni61.Circ m a k x → (m * k + 1) / 2 ≤ ∑ c ∈ Finset.image a (Finset.range m), x c
+'Uni61.cycleOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Connected : {V : Type} → [Fintype V] → (V → V → Prop) → Prop
+'Uni61.Connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.UniqueRing : {V : Type} → (V → V → Prop) → ℕ → (ℕ → V) → Prop
+'Uni61.UniqueRing' does not depend on any axioms
+Uni61.width : ℕ → ℕ
+'Uni61.width' does not depend on any axioms
+@Uni61.liveGraph : ∀ {V : Type} [inst : Fintype V] {G : V → V → Prop} [inst_1 : DecidableRel G] {n : ℕ} {p : ℕ → V},
+  Uni61.Connected G → Uni61.Ring G n p → Uni61.Elim.Live G Finset.univ Finset.univ
+'Uni61.liveGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.terminal : ∀ {V : Type} [LinearOrder V] {G : V → V → Prop} [inst : DecidableRel G] {n : ℕ} {p : ℕ → V},
+  (∀ (a b : V), G a b → G b a) →
+    (∀ (a : V), ¬G a a) →
+      Uni61.UniqueRing G n p →
+        ∀ {R C : Finset V},
+          Uni61.Dense G R C →
+            ∃ d,
+              C.card = d * Uni61.width n ∧
+                d ≤ 2 ∧ (d = 0 ↔ C = ∅) ∧ ∀ (k : ℕ), Uni61.Opt G R C k (d * ((Uni61.width n * k + 1) / 2))
+'Uni61.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.Claim : Prop
+'Uni61.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.unicyclic : Uni61.Claim
+'Uni61.unicyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.value : ℕ → ℕ → ℕ → ℕ → ℕ
+'Uni61.value' does not depend on any axioms
+Uni61.qcount : ℕ → ℕ → ℕ
+'Uni61.qcount' does not depend on any axioms
+Uni61.value_split : ∀ (t d m k : ℕ), Uni61.value t d m k + Uni61.qcount d m * (k / 2) = k * Uni61.value t d m 1
+'Uni61.value_split' depends on axioms: [propext, Quot.sound]
+Uni61.value_two : ∀ (t d m : ℕ), Uni61.value t d m 2 + Uni61.qcount d m = 2 * Uni61.value t d m 1
+'Uni61.value_two' depends on axioms: [propext, Quot.sound]
+Uni61.qcount_le : ∀ (d m : ℕ), d ≤ 2 → Uni61.qcount d m ≤ 2
+'Uni61.qcount_le' depends on axioms: [propext, Quot.sound]
+Uni61.qcount_zero : ∀ (d m : ℕ), Uni61.qcount d m = 0 ↔ d = 0 ∨ m % 2 = 0
+'Uni61.qcount_zero' does not depend on any axioms
+Uni61.value_two_iff : ∀ (t d m : ℕ), Uni61.value t d m 2 = 2 * Uni61.value t d m 1 ↔ Uni61.qcount d m = 0
+'Uni61.value_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.value_all_iff : ∀ (t d m : ℕ),
+  (∀ (k : ℕ), 0 < k → Uni61.value t d m k = k * Uni61.value t d m 1) ↔ Uni61.qcount d m = 0
+'Uni61.value_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.value_strict : ∀ (t d m k : ℕ), 0 < Uni61.qcount d m → 2 ≤ k → Uni61.value t d m k < k * Uni61.value t d m 1
+'Uni61.value_strict' depends on axioms: [propext, Quot.sound]
+@Uni61.qcount_invariant : ∀ {V : Type} [inst : Fintype V] (G : V → V → Prop) [inst_1 : DecidableRel G]
+  (t d m t' d' m' : ℕ),
+  (∀ (k : ℕ), 0 < k → Uni61.Opt G Finset.univ Finset.univ k (Uni61.value t d m k)) →
+    (∀ (k : ℕ), 0 < k → Uni61.Opt G Finset.univ Finset.univ k (Uni61.value t' d' m' k)) →
+      Uni61.qcount d m = Uni61.qcount d' m'
+'Uni61.qcount_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Witnesses : {V : Type} → [Fintype V] → (G : V → V → Prop) → [DecidableRel G] → ℕ → ℕ → ℕ → Prop
+'Uni61.Witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.witnesses : ∀ {V : Type} [inst : Fintype V] (G : V → V → Prop) [inst_1 : DecidableRel G] (t d m : ℕ),
+  (∀ (k : ℕ), 0 < k → Uni61.Opt G Finset.univ Finset.univ k (Uni61.value t d m k)) → Uni61.Witnesses G t d m
+'Uni61.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Verdict : {V : Type} → [DecidableEq V] → [Fintype V] → (G : V → V → Prop) → [DecidableRel G] → ℕ → ℕ → ℕ → Prop
+'Uni61.Verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.verdict : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : V → V → Prop) [inst_2 : DecidableRel G]
+  (t d m : ℕ),
+  d ≤ 2 → (∀ (k : ℕ), 0 < k → Uni61.Opt G Finset.univ Finset.univ k (Uni61.value t d m k)) → Uni61.Verdict G t d m
+'Uni61.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Ring : {V : Type} → (V → V → Prop) → ℕ → (ℕ → V) → Prop
+'Uni61.Ring' does not depend on any axioms
+@Uni61.OnRing : {V : Type} → ℕ → (ℕ → V) → V → Prop
+'Uni61.OnRing' does not depend on any axioms
+@Uni61.EdgeRing : {V : Type} → (ℕ → V) → V → V → Prop
+'Uni61.EdgeRing' does not depend on any axioms
+@Uni61.Only : {V : Type} → (V → V → Prop) → (ℕ → V) → Prop
+'Uni61.Only' does not depend on any axioms
+@Uni61.Circ : {V : Type} → ℕ → (ℕ → V) → ℕ → (V → ℕ) → Prop
+'Uni61.Circ' does not depend on any axioms
+@Uni61.core_edge : ∀ {V : Type} [DecidableEq V] (G : V → V → Prop) [DecidableRel G],
+  (∀ (a b : V), G a b → G b a) →
+    (∀ (a : V), ¬G a a) →
+      ∀ (n : ℕ) (p : ℕ → V),
+        Uni61.Ring G n p →
+          Uni61.Only G p → ∀ (a b : V), Uni61.OnRing n p a → Uni61.OnRing n p b → G a b → Uni61.EdgeRing p a b
+'Uni61.core_edge' depends on axioms: [propext, Quot.sound]
+@Uni61.core_subset : ∀ {V : Type} [DecidableEq V] (G : V → V → Prop) [inst : DecidableRel G],
+  (∀ (a b : V), G a b → G b a) →
+    (∀ (a : V), ¬G a a) →
+      ∀ (n : ℕ) (p : ℕ → V),
+        Uni61.Ring G n p →
+          Uni61.Only G p → ∀ (U : Finset V), (∀ r ∈ U, 2 ≤ (Uni61.nb G U r).card) → ∀ r ∈ U, Uni61.OnRing n p r
+'Uni61.core_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.wrap : ∀ (i n : ℕ), i < 2 * n → i % n = i ∨ i % n = i - n ∧ n ≤ i
+'Uni61.wrap' depends on axioms: [propext, Quot.sound]
+@Uni61.oddLift : ∀ {V : Type} [DecidableEq V] {G : V → V → Prop} {n : ℕ} {p : ℕ → V} {C : Finset V},
+  Uni61.Ring G n p →
+    n % 2 = 1 →
+      (∀ (i : ℕ), p i ∈ C ↔ p (i + 2) ∈ C) →
+        (∀ a ∈ C, Uni61.OnRing n p a) →
+          ∃ d, C.card = d * n ∧ d ≤ 1 ∧ (d = 0 ↔ C = ∅) ∧ ∀ (k : ℕ), Uni61.Exact p C k (d * ((n * k + 1) / 2))
+'Uni61.oddLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.evenLift : ∀ {V : Type} [DecidableEq V] {G : V → V → Prop} {n m : ℕ} {p : ℕ → V} {C : Finset V},
+  Uni61.Ring G n p →
+    n = 2 * m →
+      (∀ (i : ℕ), p i ∈ C ↔ p (i + 2) ∈ C) →
+        (∀ a ∈ C, Uni61.OnRing n p a) →
+          ∃ d, C.card = d * m ∧ d ≤ 2 ∧ (d = 0 ↔ C = ∅) ∧ ∀ (k : ℕ), Uni61.Exact p C k (d * ((m * k + 1) / 2))
+'Uni61.evenLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Exact : {V : Type} → (ℕ → V) → Finset V → ℕ → ℕ → Prop
+'Uni61.Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Closed2 : {V : Type} → (ℕ → V) → Finset V → Prop
+'Uni61.Closed2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.combine : ∀ {V : Type} [inst : DecidableEq V] {p : ℕ → V} {S T : Finset V} {k u v : ℕ},
+  Disjoint S T →
+    Uni61.Closed2 p S → Uni61.Closed2 p T → Uni61.Exact p S k u → Uni61.Exact p T k v → Uni61.Exact p (S ∪ T) k (u + v)
+'Uni61.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.strand : {V : Type} → (ℕ → V) → ℕ → ℕ → V
+'Uni61.strand' does not depend on any axioms
+@Uni61.strip : {V : Type} → [DecidableEq V] → (ℕ → V) → ℕ → ℕ → Finset V
+'Uni61.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.stepEq : ∀ {V : Type} {m : ℕ} {p : ℕ → V} (r : ℕ),
+  p (r + 2 * m) = p r → ∀ i < m, Uni61.strand p r ((i + 1) % m) = p (r + 2 * i + 2)
+'Uni61.stepEq' depends on axioms: [propext, Quot.sound]
+@Uni61.stripExact : ∀ {V : Type} [inst : DecidableEq V] {G : V → V → Prop} {n m : ℕ} {p : ℕ → V},
+  Uni61.Ring G n p →
+    ∀ (r : ℕ),
+      2 ≤ m →
+        p (r + 2 * m) = p r →
+          (∀ i < m, ∀ j < m, Uni61.strand p r i = Uni61.strand p r j → i = j) →
+            Uni61.Closed2 p (Uni61.strip p m r) ∧ ∀ (k : ℕ), Uni61.Exact p (Uni61.strip p m r) k ((m * k + 1) / 2)
+'Uni61.stripExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.active : ∀ {V : Type} {p : ℕ → V} {C : Finset V},
+  (∀ (i : ℕ), p i ∈ C ↔ p (i + 2) ∈ C) → ∀ (r i : ℕ), Uni61.strand p r i ∈ C ↔ p r ∈ C
+'Uni61.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.splitExact : ∀ {V : Type} [inst : DecidableEq V] {G : V → V → Prop} {n m : ℕ} {p : ℕ → V} {C : Finset V},
+  Uni61.Ring G n p →
+    (∀ (i : ℕ), p i ∈ C ↔ p (i + 2) ∈ C) →
+      ∀ (r : ℕ),
+        2 ≤ m →
+          p (r + 2 * m) = p r →
+            (∀ i < m, ∀ j < m, Uni61.strand p r i = Uni61.strand p r j → i = j) →
+              ∃ d,
+                (C ∩ Uni61.strip p m r).card = d * m ∧
+                  d ≤ 1 ∧
+                    (d = 0 ↔ C ∩ Uni61.strip p m r = ∅) ∧
+                      Uni61.Closed2 p (C ∩ Uni61.strip p m r) ∧
+                        ∀ (k : ℕ), Uni61.Exact p (C ∩ Uni61.strip p m r) k (d * ((m * k + 1) / 2))
+'Uni61.splitExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Original.Label : Type → ℕ → Type
+'Original.Label' does not depend on any axioms
+@Original.Feasible : {V : Type} →
+  [LinearOrder V] → [Fintype V] → (G : V → V → Prop) → [DecidableRel G] → (k : ℕ) → Original.Label V k → Prop
+'Original.Feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Original.wt : {V : Type} → [Fintype V] → {k : ℕ} → Original.Label V k → ℕ
+'Original.wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Original.Minimum : {V : Type} → [LinearOrder V] → [Fintype V] → (G : V → V → Prop) → [DecidableRel G] → ℕ → ℕ → Prop
+'Original.Minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Original.bounded : ∀ {V : Type} [inst : LinearOrder V] [inst_1 : Fintype V] (G : V → V → Prop)
+  [inst_2 : DecidableRel G] (k : ℕ), Finite { f // Original.Feasible G k f }
+'Original.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Original.bridge : ∀ {V : Type} [inst : LinearOrder V] [inst_1 : Fintype V] {G : V → V → Prop}
+  [inst_2 : DecidableRel G],
+  (∀ (a : V), ¬G a a) →
+    ∀ (k : ℕ) (x : Original.Label V k), Original.Feasible G k x ↔ Uni61.Good G Finset.univ Finset.univ k fun v => ↑(x v)
+'Original.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Original.minimum : ∀ {V : Type} [inst : LinearOrder V] [inst_1 : Fintype V] {G : V → V → Prop}
+  [inst_2 : DecidableRel G],
+  (∀ (a : V), ¬G a a) → ∀ {k w : ℕ}, Uni61.Opt G Finset.univ Finset.univ k w → Original.Minimum G k w
+'Original.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Original.backtranslate : ∀ {V : Type} [inst : LinearOrder V] [inst_1 : Fintype V] {G : V → V → Prop}
+  [inst_2 : DecidableRel G],
+  (∀ (a b : V), G a b → G b a) →
+    (∀ (a : V), ¬G a a) →
+      Uni61.Connected G →
+        (∃ n p, Uni61.UniqueRing G n p) →
+          ∃ z m d,
+            z.steps.length ≤ Finset.univ.card ∧
+              2 ≤ m ∧
+                d ≤ 2 ∧
+                  d = z.cols.card / m ∧
+                    have t := Uni61.Elim.charge z.steps;
+                    have q := d * (m % 2);
+                    have γ := fun k => t * k + d * ((m * k + 1) / 2);
+                    (∀ (k : ℕ), 0 < k → Original.Minimum G k (γ k)) ∧
+                      (∀ (k : ℕ), 0 < k → γ k + q * (k / 2) = k * γ 1) ∧
+                        ((∀ (k : ℕ), 0 < k → γ k = k * γ 1) ↔ q = 0) ∧
+                          (q = 0 ↔ γ 2 = 2 * γ 1) ∧
+                            (0 < q →
+                              ∃ f g,
+                                Original.Feasible G 1 f ∧
+                                  Original.Feasible G 2 g ∧
+                                    Original.wt f = γ 1 ∧
+                                      (∀ (x : Original.Label V 1),
+                                          Original.Feasible G 1 x → Original.wt f ≤ Original.wt x) ∧
+                                        Original.wt g + q = 2 * Original.wt f ∧ Original.wt g < 2 * Original.wt f)
+'Original.backtranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.V : Type
+'Probe.V' does not depend on any axioms
+Probe.pt : ℕ → Probe.V
+'Probe.pt' depends on axioms: [propext, Quot.sound]
+Probe.adj : Probe.V → Probe.V → Prop
+'Probe.adj' does not depend on any axioms
+Probe.symm : ∀ (a b : Probe.V), Probe.adj a b → Probe.adj b a
+'Probe.symm' does not depend on any axioms
+Probe.loopless : ∀ (a : Probe.V), ¬Probe.adj a a
+'Probe.loopless' does not depend on any axioms
+Probe.cycle : Uni61.Ring Probe.adj 6 Probe.pt
+'Probe.cycle' depends on axioms: [propext, Quot.sound]
+Probe.conn : Uni61.Connected Probe.adj
+'Probe.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.two : ∀ (a b c d : Probe.V), Probe.adj a b → Probe.adj a c → Probe.adj a d → b ≠ c → d = b ∨ d = c
+'Probe.two' does not depend on any axioms
+Probe.goodClosed : ℕ → (Probe.V → ℕ) → Prop
+'Probe.goodClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.sparse : Probe.V → ℕ
+'Probe.sparse' does not depend on any axioms
+Probe.optimal : Probe.V → ℕ
+'Probe.optimal' does not depend on any axioms
+Probe.closed_error : Probe.goodClosed 1 Probe.sparse ∧ ¬Uni61.Good Probe.adj Finset.univ Finset.univ 1 Probe.sparse
+'Probe.closed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.positive : Uni61.Good Probe.adj Finset.univ Finset.univ 1 Probe.optimal ∧
+  Uni61.Good Probe.adj Finset.univ Finset.univ 2 fun x => 1
+'Probe.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.dense : Uni61.Dense Probe.adj Finset.univ Finset.univ
+'Probe.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Probe.allEdges : ∀ {m : ℕ} {q : ℕ → Probe.V},
+  Uni61.Ring Probe.adj m q → ∀ (a b : Probe.V), Uni61.EdgeRing q a b ↔ Probe.adj a b
+'Probe.allEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.unique : Uni61.UniqueRing Probe.adj 6 Probe.pt
+'Probe.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probe.merged : ℕ → ℕ → ℕ → ℕ → ℕ
+'Probe.merged' does not depend on any axioms
+Probe.sameRun : ∃ z,
+  z.steps = [] ∧
+    z.cols = Finset.univ ∧
+      z.rows = Finset.univ ∧
+        have t := Uni61.Elim.charge z.steps;
+        have m := Uni61.width 6;
+        have d := z.cols.card / m;
+        d = 2 ∧
+          m = 3 ∧
+            Uni61.value t d m 1 = 4 ∧
+              Probe.merged t d m 1 = 3 ∧
+                Uni61.Opt Probe.adj Finset.univ Finset.univ 1 4 ∧
+                  Uni61.Opt Probe.adj Finset.univ Finset.univ 2 6 ∧ ¬Uni61.Opt Probe.adj Finset.univ Finset.univ 1 3
+'Probe.sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.put : {V : Type} → [LinearOrder V] → (V → ℕ) → V → ℕ → V → ℕ
+'Uni61.Elim.put' does not depend on any axioms
+@Uni61.Elim.sum_put : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} {c : V},
+  c ∈ S → ∀ (x : V → ℕ) (a : ℕ), ∑ i ∈ S, Uni61.Elim.put x c a i = ∑ i ∈ S.erase c, x i + a
+'Uni61.Elim.sum_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.sum_put_absent : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} {c : V},
+  c ∉ S → ∀ (x : V → ℕ) (a : ℕ), ∑ i ∈ S, Uni61.Elim.put x c a i = ∑ i ∈ S, x i
+'Uni61.Elim.sum_put_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.shift : {V : Type} → [LinearOrder V] → (V → ℕ) → ℕ → ℕ → V → V → ℕ
+'Uni61.Elim.shift' does not depend on any axioms
+@Uni61.Elim.shift_exact : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} {c b : V},
+  c ∈ S →
+    b ∈ S.erase c →
+      ∀ (x : V → ℕ) (k : ℕ), ∑ i ∈ S.erase c, Uni61.Elim.shift x k (x c) b i + (x b + x c - k) = ∑ i ∈ S, x i
+'Uni61.Elim.shift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.shift_cover : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} {c b : V},
+  c ∈ S → b ∈ S.erase c → ∀ (x : V → ℕ), ∀ k ≤ ∑ i ∈ S, x i, k ≤ ∑ i ∈ S.erase c, Uni61.Elim.shift x k (x c) b i
+'Uni61.Elim.shift_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.shift_mono : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} {b : V} (x : V → ℕ) (k a : ℕ),
+  x b ≤ k → ∑ i ∈ S, x i ≤ ∑ i ∈ S, Uni61.Elim.shift x k a b i
+'Uni61.Elim.shift_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uni61.Elim.Action : Type → Type
+'Uni61.Elim.Action' does not depend on any axioms
+@Uni61.Elim.Action.col : {V : Type} → Uni61.Elim.Action V → V
+'Uni61.Elim.Action.col' does not depend on any axioms
+@Uni61.Elim.Action.units : {V : Type} → Uni61.Elim.Action V → ℕ
+'Uni61.Elim.Action.units' depends on axioms: [propext]
+@Uni61.Elim.Action.send : {V : Type} → [LinearOrder V] → ℕ → (V → ℕ) → Uni61.Elim.Action V → V → ℕ
+'Uni61.Elim.Action.send' depends on axioms: [propext]
+@Uni61.Elim.Action.save : {V : Type} → ℕ → (V → ℕ) → Uni61.Elim.Action V → ℕ
+'Uni61.Elim.Action.save' does not depend on any axioms
+@Uni61.Elim.Action.back : {V : Type} → [LinearOrder V] → ℕ → (V → ℕ) → Uni61.Elim.Action V → V → ℕ
+'Uni61.Elim.Action.back' depends on axioms: [propext]
+@Uni61.Elim.Action.rows : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Uni61.Elim.Action V → Finset V
+'Uni61.Elim.Action.rows' depends on axioms: [propext, Quot.sound]
+@Uni61.Elim.Legal : {V : Type} →
+  [LinearOrder V] → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Uni61.Elim.Action V → Prop
+'Uni61.Elim.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Legal.mem : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V}, Uni61.Elim.Legal G R C a → a.col ∈ C
+'Uni61.Elim.Legal.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.nb_del : ∀ {V : Type} [inst : LinearOrder V] (G : V → V → Prop) [inst_1 : DecidableRel G] (C : Finset V)
+  (r c : V), Uni61.nb G (C.erase c) r = (Uni61.nb G C r).erase c
+'Uni61.Elim.nb_del' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.nb_unchanged : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {C : Finset V} {r c : V}, ¬G r c → Uni61.nb G (C.erase c) r = Uni61.nb G C r
+'Uni61.Elim.nb_unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.forward_move : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {k : ℕ} {x : V → ℕ} {c r b : V},
+  c ∈ C →
+    (∀ u ∈ R, G u c → u = r) →
+      b ∈ (Uni61.nb G C r).erase c → Uni61.Good G R C k x → Uni61.Good G R (C.erase c) k (Uni61.Elim.shift x k (x c) b)
+'Uni61.Elim.forward_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Legal.forward : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V} {k : ℕ} {x : V → ℕ},
+  Uni61.Elim.Legal G R C a →
+    Uni61.Good G R C k x →
+      Uni61.Good G (Uni61.Elim.Action.rows G R a) (C.erase a.col) k (Uni61.Elim.Action.send k x a) ∧
+        ∑ i ∈ C.erase a.col, Uni61.Elim.Action.send k x a i + a.units * k + Uni61.Elim.Action.save k x a = ∑ i ∈ C, x i
+'Uni61.Elim.Legal.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Legal.bound : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V}, Uni61.Elim.Legal G R C a → ∀ (k : ℕ), a.units * k ≤ k
+'Uni61.Elim.Legal.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Legal.missing : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V} {k : ℕ},
+  Uni61.Elim.Legal G R C a → ∀ {r : V}, r ∈ R → r ∉ Uni61.Elim.Action.rows G R a → G r a.col ∧ a.units * k = k
+'Uni61.Elim.Legal.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Legal.backward : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V} {k : ℕ},
+  Uni61.Elim.Legal G R C a →
+    ∀ {z : V → ℕ},
+      Uni61.Good G (Uni61.Elim.Action.rows G R a) (C.erase a.col) k z →
+        Uni61.Good G R C k (Uni61.Elim.Action.back k z a) ∧
+          ∑ i ∈ C, Uni61.Elim.Action.back k z a i = ∑ i ∈ C.erase a.col, z i + a.units * k
+'Uni61.Elim.Legal.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Live : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Prop
+'Uni61.Elim.Live' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.all_ones : ∀ {V : Type} [LinearOrder V] {G : V → V → Prop} [inst : DecidableRel G] {R C : Finset V},
+  Uni61.Elim.Live G R C → Uni61.Good G R C 1 fun x => 1
+'Uni61.Elim.all_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Legal.live : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V},
+  Uni61.Elim.Legal G R C a → Uni61.Elim.Live G R C → Uni61.Elim.Live G (Uni61.Elim.Action.rows G R a) (C.erase a.col)
+'Uni61.Elim.Legal.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.reject_empty : ∀ {V : Type} {G : V → V → Prop} [inst : DecidableRel G] {R C : Finset V} {k : ℕ} {x : V → ℕ}
+  {r : V}, r ∈ R → ¬(Uni61.nb G C r).Nonempty → 0 < k → Uni61.Good G R C k x → False
+'Uni61.Elim.reject_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.idleCols : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Finset V
+'Uni61.Elim.idleCols' depends on axioms: [propext, Quot.sound]
+@Uni61.Elim.leafRows : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Finset V
+'Uni61.Elim.leafRows' depends on axioms: [propext, Quot.sound]
+@Uni61.Elim.singleRows : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Finset V
+'Uni61.Elim.singleRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.leafCols : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Finset V
+'Uni61.Elim.leafCols' depends on axioms: [propext, Quot.sound]
+@Uni61.Elim.First : {V : Type} → [LinearOrder V] → Finset V → V → Prop
+'Uni61.Elim.First' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.first_min : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} (hs : S.Nonempty),
+  Uni61.Elim.First S (S.min' hs)
+'Uni61.Elim.first_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Priority : {V : Type} →
+  [LinearOrder V] → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Uni61.Elim.Action V → Prop
+'Uni61.Elim.Priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.unique_nb : ∀ {V : Type} {S : Finset V} {a : V}, S.card = 1 → a ∈ S → S = {a}
+'Uni61.Elim.unique_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.mem_nb_singleton : ∀ {V : Type} {S : Finset V} {a : V}, S = {a} → a ∈ S
+'Uni61.Elim.mem_nb_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.row_degree : ∀ {V : Type} {G : V → V → Prop} [inst : DecidableRel G] {R C : Finset V},
+  Uni61.Elim.Live G R C → ¬(Uni61.Elim.leafRows G R C).Nonempty → ∀ {r : V}, r ∈ R → 2 ≤ (Uni61.nb G C r).card
+'Uni61.Elim.row_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.col_degree : ∀ {V : Type} {G : V → V → Prop} [inst : DecidableRel G] {R C : Finset V},
+  ¬(Uni61.Elim.idleCols G R C).Nonempty →
+    ¬(Uni61.Elim.leafCols G R C).Nonempty → ∀ {c : V}, c ∈ C → 2 ≤ (Uni61.nb G R c).card
+'Uni61.Elim.col_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Priority.legal : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V},
+  Uni61.Elim.Priority G R C a → (∀ (i j : V), G i j → G j i) → Uni61.Elim.Legal G R C a
+'Uni61.Elim.Priority.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Next : {V : Type} → [LinearOrder V] → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Type
+'Uni61.Elim.Next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.choose : {V : Type} →
+  [inst : LinearOrder V] →
+    (G : V → V → Prop) →
+      [inst_1 : DecidableRel G] →
+        (∀ (i j : V), G i j → G j i) → (R C : Finset V) → Uni61.Elim.Live G R C → Uni61.Elim.Next G R C
+'Uni61.Elim.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run : {V : Type} →
+  [LinearOrder V] →
+    (G : V → V → Prop) →
+      [DecidableRel G] → Finset V → Finset V → List (Uni61.Elim.Action V) → Finset V → Finset V → Prop
+'Uni61.Elim.Run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Plan : {V : Type} → [LinearOrder V] → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Type
+'Uni61.Elim.Plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.plan : {V : Type} →
+  [inst : LinearOrder V] →
+    (G : V → V → Prop) →
+      [inst_1 : DecidableRel G] →
+        (∀ (i j : V), G i j → G j i) → (R C : Finset V) → Uni61.Elim.Live G R C → Uni61.Elim.Plan G R C
+'Uni61.Elim.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.charge : {V : Type} → List (Uni61.Elim.Action V) → ℕ
+'Uni61.Elim.charge' depends on axioms: [propext]
+@Uni61.Elim.forward : {V : Type} → [LinearOrder V] → ℕ → (V → ℕ) → List (Uni61.Elim.Action V) → V → ℕ
+'Uni61.Elim.forward' depends on axioms: [propext]
+@Uni61.Elim.recover : {V : Type} → [LinearOrder V] → ℕ → (V → ℕ) → List (Uni61.Elim.Action V) → V → ℕ
+'Uni61.Elim.recover' depends on axioms: [propext]
+@Uni61.Elim.Run.dense : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → Uni61.Dense G R' C'
+'Uni61.Elim.Run.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.length : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → p.length + C'.card = C.card
+'Uni61.Elim.Run.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.send : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G] {R C : Finset V}
+  {k : ℕ} {x : V → ℕ} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' →
+    Uni61.Good G R C k x →
+      Uni61.Good G R' C' k (Uni61.Elim.forward k x p) ∧
+        Uni61.Elim.charge p * k + ∑ i ∈ C', Uni61.Elim.forward k x p i ≤ ∑ i ∈ C, x i
+'Uni61.Elim.Run.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.restore : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {k : ℕ} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' →
+    ∀ {z : V → ℕ},
+      Uni61.Good G R' C' k z →
+        Uni61.Good G R C k (Uni61.Elim.recover k z p) ∧
+          ∑ i ∈ C, Uni61.Elim.recover k z p i = Uni61.Elim.charge p * k + ∑ i ∈ C', z i
+'Uni61.Elim.Run.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.liftOpt : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {k : ℕ} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → ∀ {w : ℕ}, Uni61.Opt G R' C' k w → Uni61.Opt G R C k (Uni61.Elim.charge p * k + w)
+'Uni61.Elim.Run.liftOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.First.unique : ∀ {V : Type} [inst : LinearOrder V] {S : Finset V} {r s : V},
+  Uni61.Elim.First S r → Uni61.Elim.First S s → r = s
+'Uni61.Elim.First.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.nb_unique : ∀ {V : Type} {G : V → V → Prop} [inst : DecidableRel G] {C : Finset V} {r s c d : V},
+  r = s → Uni61.nb G C r = {c} → Uni61.nb G C s = {d} → c = d
+'Uni61.Elim.nb_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Priority.unique : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a a' : Uni61.Elim.Action V}, Uni61.Elim.Priority G R C a → Uni61.Elim.Priority G R C a' → a = a'
+'Uni61.Elim.Priority.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Priority.not_dense : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V}, Uni61.Elim.Priority G R C a → Uni61.Dense G R C → False
+'Uni61.Elim.Priority.not_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.unique : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' R'' C'' : Finset V} {q : List (Uni61.Elim.Action V)},
+  Uni61.Elim.Run G R C p R' C' → Uni61.Elim.Run G R C q R'' C'' → p = q ∧ R' = R'' ∧ C' = C''
+'Uni61.Elim.Run.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.account : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' →
+    ∀ (c : V), (List.count c (List.map Uni61.Elim.Action.col p) + if c ∈ C' then 1 else 0) = if c ∈ C then 1 else 0
+'Uni61.Elim.Run.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.erased : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → a ∈ p → a.col ∈ C
+'Uni61.Elim.Run.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.retained : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → ∀ {c : V}, c ∈ C' → c ∈ C
+'Uni61.Elim.Run.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.restore_retained : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → ∀ {c : V}, c ∈ C' → ∀ (k : ℕ) (z : V → ℕ), Uni61.Elim.recover k z p c = z c
+'Uni61.Elim.Run.restore_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.restore_erased : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {a : Uni61.Elim.Action V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → a ∈ p → ∀ (k : ℕ) (z : V → ℕ), Uni61.Elim.recover k z p a.col = a.units * k
+'Uni61.Elim.Run.restore_erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.opt_iff : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' → ∀ (k w : ℕ), Uni61.Opt G R C k (Uni61.Elim.charge p * k + w) ↔ Uni61.Opt G R' C' k w
+'Uni61.Elim.Run.opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Priority.single_deleted : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {r c : V},
+  Uni61.Elim.Priority G R C (Uni61.Elim.Action.force true r c) →
+    (∀ (i j : V), G i j → G j i) → Uni61.Elim.Action.rows G R (Uni61.Elim.Action.force true r c) = R.erase r
+'Uni61.Elim.Priority.single_deleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.live : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G] {R C : Finset V}
+  {p : List (Uni61.Elim.Action V)} {R' C' : Finset V}, Uni61.Elim.Run G R C p R' C' → Uni61.Elim.Live G R C
+'Uni61.Elim.Run.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.emptyRows : {V : Type} → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Finset V
+'Uni61.Elim.emptyRows' depends on axioms: [propext, Quot.sound]
+@Uni61.Elim.Outcome : {V : Type} → [LinearOrder V] → (G : V → V → Prop) → [DecidableRel G] → Finset V → Finset V → Type
+'Uni61.Elim.Outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.start : {V : Type} →
+  [inst : LinearOrder V] →
+    (G : V → V → Prop) →
+      [inst_1 : DecidableRel G] → (∀ (i j : V), G i j → G j i) → (R C : Finset V) → Uni61.Elim.Outcome G R C
+'Uni61.Elim.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.start_live : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} (hs : ∀ (i j : V), G i j → G j i) (hn : Uni61.Elim.Live G R C),
+  Uni61.Elim.start G hs R C = Uni61.Elim.Outcome.success (Uni61.Elim.plan G hs R C hn)
+'Uni61.Elim.start_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Action.rows_subset : ∀ {V : Type} (G : V → V → Prop) [inst : DecidableRel G] (R : Finset V)
+  (a : Uni61.Elim.Action V), Uni61.Elim.Action.rows G R a ⊆ R
+'Uni61.Elim.Action.rows_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Run.subsets : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V}, Uni61.Elim.Run G R C p R' C' → R' ⊆ R ∧ C' ⊆ C
+'Uni61.Elim.Run.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Action.affected : {V : Type} →
+  [LinearOrder V] → (G : V → V → Prop) → [DecidableRel G] → Finset V → Uni61.Elim.Action V → Finset V
+'Uni61.Elim.Action.affected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.Action.untouched : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R : Finset V} {a : Uni61.Elim.Action V},
+  (∀ (i j : V), G i j → G j i) →
+    ∀ {r : V},
+      r ∈ R →
+        r ∉ Uni61.Elim.Action.affected G R a →
+          ∀ (C : Finset V) (k : ℕ) (x : V → ℕ),
+            r ∈ Uni61.Elim.Action.rows G R a ∧
+              Uni61.nb G (C.erase a.col) r = Uni61.nb G C r ∧ ∀ i ∈ Uni61.nb G C r, Uni61.Elim.Action.send k x a i = x i
+'Uni61.Elim.Action.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.Elim.saved : {V : Type} → [LinearOrder V] → ℕ → (V → ℕ) → List (Uni61.Elim.Action V) → ℕ
+'Uni61.Elim.saved' depends on axioms: [propext]
+@Uni61.Elim.Run.exact_cost : ∀ {V : Type} [inst : LinearOrder V] {G : V → V → Prop} [inst_1 : DecidableRel G]
+  {R C : Finset V} {p : List (Uni61.Elim.Action V)} {R' C' : Finset V},
+  Uni61.Elim.Run G R C p R' C' →
+    ∀ {k : ℕ} {x : V → ℕ},
+      Uni61.Good G R C k x →
+        Uni61.Elim.charge p * k + ∑ i ∈ C', Uni61.Elim.forward k x p i + Uni61.Elim.saved k x p = ∑ i ∈ C, x i
+'Uni61.Elim.Run.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Uni61.reduce : ∀ {V : Type} [LinearOrder V] (G : V → V → Prop) [inst : DecidableRel G],
+  (∀ (a b : V), G a b → G b a) →
+    ∀ (R C : Finset V),
+      (∀ r ∈ R, (Uni61.nb G C r).Nonempty) →
+        ∃ R' C' t, Uni61.Dense G R' C' ∧ ∀ (k w : ℕ), 0 < k → Uni61.Opt G R' C' k w → Uni61.Opt G R C k (t * k + w)
+'Uni61.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Uni61.Claim : Prop :=
+∀ {V : Type} [inst : LinearOrder V] [inst_1 : Fintype V] (G : V → V → Prop) [inst_2 : DecidableRel G],
+  (∀ (a b : V), G a b → G b a) →
+    (∀ (a : V), ¬G a a) →
+      Uni61.Connected G →
+        ∀ (n : ℕ) (p : ℕ → V),
+          Uni61.UniqueRing G n p →
+            ∃ z d,
+              2 ≤ Uni61.width n ∧
+                z.steps.length ≤ Finset.univ.card ∧
+                  z.cols.card = d * Uni61.width n ∧
+                    d = z.cols.card / Uni61.width n ∧
+                      d ≤ 2 ∧
+                        (d = 0 ↔ z.cols = ∅) ∧
+                          (Uni61.qcount d (Uni61.width n) = 0 ↔ n % 4 = 0 ∨ z.cols = ∅) ∧
+                            (∀ (k : ℕ), Uni61.Opt G z.rows z.cols k (d * ((Uni61.width n * k + 1) / 2))) ∧
+                              Uni61.Verdict G (Uni61.Elim.charge z.steps) d (Uni61.width n)
+def Uni61.Verdict : {V : Type} →
+  [DecidableEq V] → [Fintype V] → (G : V → V → Prop) → [DecidableRel G] → ℕ → ℕ → ℕ → Prop :=
+fun {V} [DecidableEq V] [Fintype V] G [DecidableRel G] t d m =>
+  (∀ (k : ℕ), 0 < k → Uni61.Opt G Finset.univ Finset.univ k (Uni61.value t d m k)) ∧
+    Uni61.qcount d m ≤ 2 ∧
+      (∀ (k : ℕ), Uni61.value t d m k + Uni61.qcount d m * (k / 2) = k * Uni61.value t d m 1) ∧
+        (Uni61.qcount d m = 0 ↔ d = 0 ∨ m % 2 = 0) ∧
+          ((∀ (k : ℕ), 0 < k → Uni61.value t d m k = k * Uni61.value t d m 1) ↔ Uni61.qcount d m = 0) ∧
+            (Uni61.qcount d m = 0 ↔ Uni61.value t d m 2 = 2 * Uni61.value t d m 1) ∧
+              (0 < Uni61.qcount d m → ∀ (k : ℕ), 2 ≤ k → Uni61.value t d m k < k * Uni61.value t d m 1) ∧
+                Uni61.Witnesses G t d m ∧
+                  ∀ (t' d' m' : ℕ),
+                    (∀ (k : ℕ), 0 < k → Uni61.Opt G Finset.univ Finset.univ k (Uni61.value t' d' m' k)) →
+                      Uni61.qcount d m = Uni61.qcount d' m'
+def Uni61.Witnesses : {V : Type} → [Fintype V] → (G : V → V → Prop) → [DecidableRel G] → ℕ → ℕ → ℕ → Prop :=
+fun {V} [Fintype V] G [DecidableRel G] t d m =>
+  ∃ f g,
+    (∀ (v : V), f v ≤ 1 ∧ g v ≤ 2) ∧
+      (∀ (r : V), 1 ≤ ∑ c ∈ Uni61.nb G Finset.univ r, f c) ∧
+        (∀ (r : V), 2 ≤ ∑ c ∈ Uni61.nb G Finset.univ r, g c) ∧
+          ∑ c, f c = Uni61.value t d m 1 ∧
+            ∑ c, g c = Uni61.value t d m 2 ∧
+              (∀ (x : V → ℕ), Uni61.Good G Finset.univ Finset.univ 1 x → ∑ c, f c ≤ ∑ c, x c) ∧
+                (∀ (x : V → ℕ), Uni61.Good G Finset.univ Finset.univ 2 x → ∑ c, g c ≤ ∑ c, x c) ∧
+                  ∑ c, g c + Uni61.qcount d m = 2 * ∑ c, f c ∧ (0 < Uni61.qcount d m → ∑ c, g c < 2 * ∑ c, f c)
+exit 0 seconds 0.912
+$ leanchecker --verbose Core61
+exit 0 seconds 2.499
+$ leanchecker --verbose GSpec
+exit 0 seconds 2.477
+$ leanchecker --verbose Reduce61
+exit 0 seconds 2.674
+$ leanchecker --verbose Graph61
+exit 0 seconds 2.619
+$ leanchecker --verbose Cycle61
+exit 0 seconds 2.692
+$ leanchecker --verbose Bridge61
+exit 0 seconds 2.543
+$ leanchecker --verbose Orbit61
+exit 0 seconds 2.485
+$ leanchecker --verbose Lift61
+exit 0 seconds 2.893
+$ leanchecker --verbose Finish61
+exit 0 seconds 2.515
+$ leanchecker --verbose Final61
+exit 0 seconds 2.724
+$ leanchecker --verbose Original61
+exit 0 seconds 2.543
+$ leanchecker --verbose Cover61
+exit 0 seconds 2.508
+$ leanchecker --verbose Probe61
+exit 0 seconds 2.609
+PASS 13 modules, 155 public declarations

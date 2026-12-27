@@ -1,0 +1,83 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_repo": "AlexZander-666/unicyclic-total-k-domination",
+  "source_commit": "6e89c51780732cfc7c9f0aec795af038aeb1eb14",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "7fb264c7abcdc6fc37466f7faf6a327d25dcb4cd85ee5bbbdf093f24eac66031",
+  "kernel_log_sha256": "f07e59d1020b9f35688abd1e84561f6c0945db2c05338fa6c0f0d0b44c0a6d80",
+  "types_log_sha256": "ffeeca39eacb29396c0ea3af4c4dd383f8c20a63a39f07a696c9f2a70e756e11",
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "project_source_sha256": {
+    "lean/Finish61.lean": "07002227a168ea26a13645bca983ee7e493038437a71b5bcabacd31e1a1cb15d",
+    "lean/Graph61.lean": "c130a35bcae4c95d02050f46ee90717cc0549bf5c4528d865caad8275e0baa17",
+    "lean/Bridge61.lean": "30b02a3d013b6530f03957d762e610a822ee12ed413723f9dc0520be0c4fbcff",
+    "lean/Cycle61.lean": "2dcd8d3a4e1763fc9ea56a0df3f374d679b7e76ac847d9a96b0ebd1f89d0b047",
+    "lean/GSpec.lean": "82d08b4772464f38e435b8944ccc992bb7fd8d12781c3c8dce79f03bc5e48e57",
+    "lean/Core61.lean": "daca8c5a27f06c5d1181ea00e1250458199beef524ca861041bcc27bef735eef",
+    "lean/Cover61.lean": "e3656f9cf61cb6941e412419ed7446a0269e4d02bfa04ba9fc7f948c32084d4d",
+    "lean/Probe61.lean": "7a29dda5f809565ebeaf9238509051ff402c152dcf522289155c68b814598e47",
+    "lean/Orbit61.lean": "853d00cd21935e74937786e0dce745e453f4dd04996453490143cd229399e43a",
+    "lean/Final61.lean": "b953bfb8bbf73d6dff9543efd377afe42d1eec8b3f83965d22a647a11955d363",
+    "lean/lakefile.toml": "7d625ac80b76daa9b2719622b0396d2d5ec3f7e90017542c2854a94705f1d043",
+    "lean/Reduce61.lean": "13310f2900098d1f7de4a342d06bffe60c810062d2509c30310c38a9fee20fb9",
+    "lean/lake-manifest.json": "810a019a47b400ed32a0de0ff245fb6e42290490533a208d1fae68b2739ecd11",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lean/Original61.lean": "153f763f44e9a48920ca1642b74b9a23f88ea2977c37db7880e422653b028ad4",
+    "lean/Lift61.lean": "b1d027e6bc0639d977591b60a4dbae4aee93abd4bb566f942d6a89b4468849f8",
+    "checks/audit.txt": "8f2e19f898a9c5e39833a87552870bb767a1f67add13012eefd15e5700dee083",
+    "checks/README.md": "39009f4079f7b6016a4f7f6f359866af2f593b39f7481388beee1023ece07ddf",
+    "checks/verify.py": "77dfc4069beed3fc4c7e4643fa140cdc452261c542c3e2429dd9da37b412f625"
+  },
+  "local_replay_modules": [
+    "Core61",
+    "GSpec",
+    "Reduce61",
+    "Graph61",
+    "Cycle61",
+    "Bridge61",
+    "Orbit61",
+    "Lift61",
+    "Finish61",
+    "Final61",
+    "Original61",
+    "Cover61",
+    "Probe61"
+  ],
+  "project_module_count": 13,
+  "claims": [
+    {
+      "claim_id": "unicyclic-total-k",
+      "natural_statement": "For every finite simple connected unicyclic graph with any fixed vertex order, one ordered elimination plan independent of k leaves d blocks of m columns, with d at most two. For each positive integer k, the minimum total weight of one labeling by integers from 0 to k giving every open neighborhood sum at least k equals tk+d ceil(mk/2), where t counts forced columns. The deficit from k times the minimum at one equals d (m mod 2) floor(k/2). Simultaneous equality is equivalent to equality at two and to cycle length divisible by four or an empty terminal column set. Failure has optimal witnesses on the same graph at one and two.",
+      "statement_hash": "30d0a6b9b3a6ea06dc3ae3f14376f029489a46ed841e744a4ffc4c8b9a48acb3",
+      "proof_declaration": "Uni61.unicyclic",
+      "canonical_declaration": "Uni61.Claim",
+      "lean_file": "lean/Final61.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false,
+    "reason": "The proof term uses only Lean lemmas. Python checks illustrate finite instances and provide no hypothesis or certificate."
+  },
+  "command": "python3 -IB checks/verify.py",
+  "dependency_cache": "Precompiled dependencies at the nine recorded revisions. Project modules built from source.",
+  "kernel_log": "evidence/kernel.log"
+}
