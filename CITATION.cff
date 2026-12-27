@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the software version used."
+type: software
+title: "Total {k}-domination on unicyclic graphs for all integer demands"
+version: "1.0.0"
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+repository-code: "https://github.com/AlexZander-666/unicyclic-total-k-domination"
+license: Apache-2.0
+preferred-citation:
+  type: manuscript
+  title: "Total {k}-domination on unicyclic graphs for all integer demands"
+  year: 2026
+  authors:
+    - family-names: Zuo
+      given-names: Bowen
+    - family-names: Luo
+      given-names: Xiaojuan

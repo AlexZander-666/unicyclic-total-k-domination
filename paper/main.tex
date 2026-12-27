@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Total \{k\}-domination on unicyclic graphs for all integer demands},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\gam}{\gamma}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Total $\{k\}$-domination on unicyclic graphs\\[4pt] for all integer demands\par}
+\vspace{12pt}
+{\large Bowen Zuo \quad and \quad Xiaojuan Luo\textsuperscript{*}\par}
+\vspace{4pt}
+East China University of Science and Technology\\
+{\small \texttt{blackwhitez246@gmail.com} \quad
+\textsuperscript{*}Correspondence: \texttt{luoxj@ecust.edu.cn}}\\[5pt]
+{\small 27 December 2026}
+\end{center}
+
+\begin{abstract}
+For a connected unicyclic graph we give one elimination procedure that
+determines all total $\{k\}$-domination numbers. Its output includes an
+integer $q\in\{0,1,2\}$ counting surviving cycles with an odd number of
+variable vertices in a bipartite graph. The saving over scaling a minimum
+total dominating set by $k$ is exactly $q\floor{k/2}$. Thus a single
+structural test decides simultaneous equality at all positive integer
+demands. When equality fails, we recover both an optimal total dominating
+set and a strictly cheaper labeling at demand two on the original graph.
+\end{abstract}
+
+\section{The question}
+Let $G=(V,E)$ be a finite simple undirected connected graph with exactly
+one simple cycle, of length $\ell$. The components attached to the cycle
+may be arbitrary trees. For a positive integer $k$, put
+\[
+\gam(k)=\min_f\left\{\sum_{v\in V} f(v):
+ f:V\to\{0,\ldots,k\},\
+ \sum_{u\in N_G(v)} f(u)\ge k\quad(v\in V)\right\}.
+\]
+Here $N_G(v)$ is the open neighborhood. A single function supplies all the
+sums. The all-$k$ function is feasible, and there are only finitely many
+functions to test. At demand one the minimum is the total domination
+number. Scaling gives $\gam(k)\le k\gam(1)$.
+
+Escalante, Tolomei and Lopez Pujato \cite[Prop.~1.1 and \S5]{ETL}
+study equality for caterpillars and ask for further structural conditions.
+We consider the unicyclic class. Some cases follow from earlier work.
+For a nontrivial tree, Rall's open packing lemma \cite[Lemma~10]{Rall}
+gives $\gam(1)$ vertices with disjoint open neighborhoods. Summing their
+constraints proves equality for all $k$. Tan, Liu and Liang
+\cite[Thms.~2.1 and 2.4]{Tan} give the values for cycles and for cycles
+with one pendant vertex. When $\ell=4$, Lee's weighted chordal bipartite
+algorithm \cite[Thm.~7]{Lee} applies at each demand with unit costs
+and a weak elimination ordering. Values above $k$ may be capped at $k$
+without losing feasibility.
+
+The remaining issue is how the trees attached at different vertices
+interact with the parity of the cycle. Our test treats all attachments
+together. In particular, for cycle length odd or twice an odd number,
+it is enough to check whether any variable survives the reduction.
+The argument is self-contained. We make no priority claim about the
+special cases above or the balanced-matrix consequence discussed below.
+
+\newpage
+\section{A common reduction}
+Make a row $r_v$ and a column $c_v$ for each vertex $v$. Join $r_v$
+to $c_u$ precisely when $uv\in E$. Rows record demands and columns carry
+the only variables. At each stage keep the induced graph on the active
+rows $R$ and columns $C$. Write $A_r$ for the columns incident to row $r$
+and $B_c$ for the rows incident to column $c$. The current objective is
+$w(x)=\sum_{c\in C}x_c$, with $0\le x_c\le k$ integral and
+$\sum_{c\in A_r}x_c\ge k$ for $r\in R$.
+
+Fix a total order on $V$. If any row is isolated, report infeasibility.
+Otherwise perform the first applicable operation below and begin the
+scan again. In a tie, use the first column in rules 1 and 4 and the
+first row in rules 2 and 3.
+\begin{enumerate}
+\item Delete an isolated column.
+\item For an isolated edge $rc$, delete its two ends and mark $c$ forced.
+\item For a row $r$ with $A_r=\{c\}$, delete $c$ and every row of $B_c$.
+Mark $c$ forced once.
+\item For a column $c$ with $B_c=\{r\}$, record the first column $b$
+of $A_r\setminus\{c\}$ as receiver and delete only $c$.
+\end{enumerate}
+The receiver exists by the earlier tests. Stop if no rule applies. Record
+the ordered actions, including the chosen ends and receiver. This record
+and the original incidences determine the active sets at each step. Deleting
+a row has no automatic effect on the column with the same name.
+
+\begin{theorem}\label{thm}
+Let $t$ be the number of forced columns. Set $m=\ell$ for odd $\ell$
+and $m=\ell/2$ for even $\ell$. The final set of columns has size $dm$
+for some $0\le d\le 2$. With $q=d(m\bmod 2)$, for every positive integer $k$,
+\[
+ \gam(k)=tk+d\ceil{mk/2}=k\gam(1)-q\floor{k/2}.
+\]
+Equality with $k\gam(1)$ for every $k$ is equivalent to equality at $2$,
+and to $q=0$. This holds precisely when $4\mid\ell$ or no column survives.
+\end{theorem}
+
+\begin{lemma}\label{cost}
+Each step has charge $a=k$ for a forced deletion and $a=0$ otherwise.
+Every feasible input $x$ gives a feasible residual labeling $y$ with
+$w(y)+a\le w(x)$. Conversely every feasible residual labeling $z$
+extends to one of cost $w(z)+a$.
+\end{lemma}
+\begin{proof}
+An isolated column can be discarded and restored with zero. A row with
+one neighbor forces that column to equal $k$. All rows removed with it
+are then satisfied, and none of the remaining rows uses it. Restore it
+with value $k$. This also proves the isolated-edge case.
+
+For rule 4 put $y_b=\min(k,x_b+x_c)$ and keep the other surviving
+values. At the only row incident to $c$ the sum is unchanged unless the
+cap binds, in which case $b$ alone suffices. Every other row using $b$
+can only gain. The cost drops by $\max(0,x_b+x_c-k)$. The extension
+simply assigns zero to $c$, even when the forward operation discarded
+weight. This proves both assertions.
+\end{proof}
+
+\section{The remaining constraints}
+Every step deletes exactly one column. By Lemma~\ref{cost}, feasibility
+persists, so no isolated row can arise. Thus at most $|V|$ steps suffice.
+Taking minima in the two directions proves that the initial minimum
+equals $tk$ plus the final minimum. In reverse order the same rules
+recover an optimum from any final optimum. A column is charged only at
+its own deletion, even when several rows forced it. Nothing in the choice
+of steps depends on $k$ or on the labels being transported.
+
+\begin{lemma}\label{lift}
+The final graph consists of disjoint alternating cycles, possibly none.
+For odd $\ell$ at most one cycle survives, with $\ell$ columns. For even
+$\ell$ at most two survive, each with $\ell/2$ columns.
+\end{lemma}
+\begin{proof}
+Let $Q$ be the unique cycle. Take the union $U$ of the original vertex
+names appearing on either remaining side. In the graph induced by $U$,
+each vertex has at least two distinct neighbors, since at least one of
+its roles survives and has degree at least two.
+
+We show $U\subseteq V(Q)$. If some $x\in U$ outside $Q$ has a neighbor
+$y$ on $Q$, traverse $Q$ once without repeating vertices, ending at $y$,
+then append $x$. Continue from the last vertex, staying in $U$ and
+avoiding immediate reversal. A return to any earlier vertex would close a
+simple cycle through the last vertex outside $Q$, which is impossible.
+All cycle vertices are already on the path. Thus any continuation goes
+to a fresh vertex outside $Q$, contradicting finiteness. If no such edge
+to $Q$ exists, start instead at any outside vertex of $U$. The same
+extension argument applies, since no vertex reached can be on $Q$.
+Finally there is no chord of $Q$, as a chord and a cycle arc would give
+a second simple cycle.
+
+Write the vertices of $Q$ periodically as $p_i$ with period $\ell$.
+A surviving column $p_i$ requires the rows $p_{i-1}$ and $p_{i+1}$,
+and the same holds with the roles reversed. In particular,
+\[
+ p_i\in C\quad\Longleftrightarrow\quad p_{i+1}\in R
+ \quad\Longleftrightarrow\quad p_{i+2}\in C .
+\]
+Thus the surviving columns are entire orbits of adding two modulo
+$\ell$. For odd $\ell$ the single orbit contains every index. For even
+$\ell$ the even and odd orbits are disjoint and exhaustive. The
+intervening rows have just the two indicated neighbors. This also covers
+$\ell=4$, where two distinct rows in a block have the same two neighbors.
+\end{proof}
+
+\section{Rounding and recovery}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+By Lemma~\ref{lift} the $d$ orbits that survive each have $m$ columns.
+Within one orbit start at the smallest column, take its smaller neighboring
+row first, and follow the cycle. The consecutive labels $x_j$ must satisfy
+$x_j+x_{j+1}\ge k$, with indices taken modulo $m$. Summing all $m$
+inequalities gives a lower bound $\ceil{mk/2}$ on their total weight.
+For $m=2$ both rows must still be counted.
+
+Put $\ceil{k/2}$ at the even indices starting with zero and $\floor{k/2}$
+at the odd indices. All adjacent sums equal $k$ except possibly across
+the closing edge when $m$ is odd, where the two larger entries suffice.
+The total is $hk$ for $m=2h$ and $hk+\ceil{k/2}$ for $m=2h+1$. This
+attains the bound. The orbits have disjoint column sets and no shared
+row. Their minima therefore add after each has been rounded. This proves
+the first formula, including the empty sum.
+
+For either parity,
+\[
+ \ceil{mk/2}+(m\bmod 2)\floor{k/2}=k\ceil{m/2}.
+\]
+Adding the forced contribution gives the second formula. In particular
+$q=2\gam(1)-\gam(2)$ is independent of the tie order. Since $m$ is even
+precisely when $4\mid\ell$, the criterion follows.
+
+For a negative answer keep the elimination record. At $k=1$, use the
+alternating labels above and restore forced columns with one and all other
+deleted columns with zero. Lemma~\ref{cost} and the separate orbit bounds
+certify optimality. At $k=2$ give every surviving column one, restore
+forced columns with two and all other deleted columns with zero. Both
+assignments satisfy the original open-neighborhood constraints. The second
+weighs $2t+dm=2\gam(1)-q$, strictly below $2\gam(1)$ when $q>0$. In
+that case the formula gives strict inequality at every $k\ge2$.
+\end{proof}
+
+For example, on the bare six-cycle, two three-column orbits survive.
+At demand one they cost two each. Pooling the lower bounds before rounding
+would incorrectly give three. At demand two the all-one assignment has
+weight six, saving two.
+
+\paragraph{Overlap with covering integrality.}
+When $4\mid\ell$, the bipartite graph of the open adjacency matrix
+splits into two copies of $G$, by the two color classes. Every square
+submatrix with two ones in each row and column consists of entire cycles
+in these copies and has even order. The matrix is balanced. By
+\cite[Thm.~2.1]{Bal} its covering polytope in the unit cube is integral.
+Dividing a feasible labeling by $k$ therefore already proves equality in
+this case. For other lengths the original matrix has an odd-order
+obstruction, but that observation alone does not decide whether equality
+holds for the unit objective. The reduction detects which orbits remain
+after all attachments have been processed.
+
+\paragraph{Formal verification.}
+The Lean 4 development proves \texttt{Uni61.unicyclic} with a single
+ordered plan preceding the quantifier over $k$. The graph is specified by
+a symmetric irreflexive relation, the nontrivial cut condition for
+connectivity, and a simple periodic traversal whose undirected edge set is
+the same for every simple cycle. The cut condition is equivalent to
+connectivity: the reachable set of any vertex has no edge leaving it,
+and any path crossing a cut supplies an edge. Enumerating a simple cycle
+in cyclic order gives precisely such a traversal, and taking its first
+period recovers a simple cycle.
+The declaration \texttt{Original.backtranslate} restates the minimum using
+a function into $\{0,\ldots,k\}$ and explicitly excludes the vertex itself.
+\texttt{Geometry.cover} checks the terminal incidences and
+\texttt{Probe.sameRun} checks the six-cycle example. The proof does not
+depend on the illustrative Python implementation.
+
+\paragraph{Contributions.}
+Bowen Zuo developed the ideas, made the decisions, specified the methods
+and coordinated the research. Xiaojuan Luo supervised the research
+direction and is the corresponding author. AI assisted with writing code,
+formalization and drafting. Both authors take responsibility for the work.
+% 由 Bowen Zuo 提供思路、决策和方法，AI 负责撰写代码等工作。
+
+\begin{thebibliography}{5}
+\bibitem{Bal} M. Conforti, G. Cornu\'ejols and K. Vu\v{s}kovi\'c.
+\href{https://doi.org/10.1016/j.disc.2005.12.033}{Balanced matrices}.
+\emph{Discrete Mathematics} 306 (2006), 2411--2437.
+\href{https://eprints.whiterose.ac.uk/id/eprint/74351/2/surveyFINAL.pdf}{Author manuscript}, revised January 2005.
+
+\bibitem{ETL} M. Escalante, P. Tolomei and M. I. Lopez Pujato.
+Total $\{k\}$-domination in caterpillars: Structural properties and exact results.
+\href{https://arxiv.org/abs/2610.27181v1}{arXiv:2610.27181v1}, 19 October 2026.
+
+\bibitem{Lee} C.-M. Lee.
+\href{https://doi.org/10.3390/math13030403}{Exploring dominating functions and their complexity in subclasses of weighted chordal graphs and bipartite graphs}.
+\emph{Mathematics} 13 (2025), 403.
+
+\bibitem{Rall} D. F. Rall.
+\href{https://bibliotekanauki.pl/articles/744287.pdf}{Total domination in categorical products of graphs}.
+\emph{Discussiones Mathematicae Graph Theory} 25 (2005), 35--44.
+
+\bibitem{Tan} H. Tan, L. Liu and H. Liang.
+\href{https://doi.org/10.3934/mfc.2018011}{Total $\{k\}$-domination in special graphs}.
+\emph{Mathematical Foundations of Computing} 1 (2018), 255--263.
+\end{thebibliography}
+\end{document}
