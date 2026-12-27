@@ -1,0 +1,12 @@
+baseline.log and trace.json: byte-identical
+n=6, t=0, m=[3, 3], q=2, all_k=False
+  pooled 3 rejected, separate 4 verified
+  k=1, feasible=16, minimum=4, vector=[1, 1, 0, 1, 1, 0], sums=[1, 1, 2, 1, 1, 2]
+  k=2, feasible=121, minimum=6, vector=[1, 1, 1, 1, 1, 1], sums=[2, 2, 2, 2, 2, 2]
+n=7, t=2, m=[3], q=1, all_k=False
+  k=1, feasible=27, minimum=4, vector=[1, 1, 0, 1, 1, 0, 0], sums=[1, 1, 2, 1, 1, 2, 1]
+  k=2, feasible=228, minimum=7, vector=[2, 1, 0, 1, 2, 1, 0], sums=[2, 2, 2, 2, 2, 4, 2]
+n=8, t=4, m=[], q=0, all_k=True
+  k=1, feasible=35, minimum=4, vector=[1, 0, 0, 1, 1, 0, 1, 0], sums=[1, 1, 1, 1, 1, 2, 1, 1]
+  k=2, feasible=378, minimum=8, vector=[2, 0, 0, 2, 2, 0, 2, 0], sums=[2, 2, 2, 2, 2, 4, 2, 2]
+OK: six cases only, no external libraries or network

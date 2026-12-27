@@ -1,0 +1,262 @@
+import Final61
+example : Uni61.Claim := Uni61.unicyclic
+#check @Uni61.Chain
+#print axioms Uni61.Chain
+#check @Uni61.shiftEq
+#print axioms Uni61.shiftEq
+#check @Uni61.plusPeriod
+#print axioms Uni61.plusPeriod
+#check @Uni61.noSkip
+#print axioms Uni61.noSkip
+#check @Uni61.twoNbr
+#print axioms Uni61.twoNbr
+#check @Uni61.proj
+#print axioms Uni61.proj
+#check @Uni61.nb
+#print axioms Uni61.nb
+#check @Uni61.Good
+#print axioms Uni61.Good
+#check @Uni61.Opt
+#print axioms Uni61.Opt
+#check @Uni61.Dense
+#print axioms Uni61.Dense
+#check @Uni61.cost_split
+#print axioms Uni61.cost_split
+#check @Uni61.cycleOpt
+#print axioms Uni61.cycleOpt
+#check @Uni61.Connected
+#print axioms Uni61.Connected
+#check @Uni61.UniqueRing
+#print axioms Uni61.UniqueRing
+#check @Uni61.width
+#print axioms Uni61.width
+#check @Uni61.liveGraph
+#print axioms Uni61.liveGraph
+#check @Uni61.terminal
+#print axioms Uni61.terminal
+#check @Uni61.Claim
+#print axioms Uni61.Claim
+#check @Uni61.unicyclic
+#print axioms Uni61.unicyclic
+#check @Uni61.value
+#print axioms Uni61.value
+#check @Uni61.qcount
+#print axioms Uni61.qcount
+#check @Uni61.value_split
+#print axioms Uni61.value_split
+#check @Uni61.value_two
+#print axioms Uni61.value_two
+#check @Uni61.qcount_le
+#print axioms Uni61.qcount_le
+#check @Uni61.qcount_zero
+#print axioms Uni61.qcount_zero
+#check @Uni61.value_two_iff
+#print axioms Uni61.value_two_iff
+#check @Uni61.value_all_iff
+#print axioms Uni61.value_all_iff
+#check @Uni61.value_strict
+#print axioms Uni61.value_strict
+#check @Uni61.qcount_invariant
+#print axioms Uni61.qcount_invariant
+#check @Uni61.Witnesses
+#print axioms Uni61.Witnesses
+#check @Uni61.witnesses
+#print axioms Uni61.witnesses
+#check @Uni61.Verdict
+#print axioms Uni61.Verdict
+#check @Uni61.verdict
+#print axioms Uni61.verdict
+#check @Uni61.Ring
+#print axioms Uni61.Ring
+#check @Uni61.OnRing
+#print axioms Uni61.OnRing
+#check @Uni61.EdgeRing
+#print axioms Uni61.EdgeRing
+#check @Uni61.Only
+#print axioms Uni61.Only
+#check @Uni61.Circ
+#print axioms Uni61.Circ
+#check @Uni61.core_edge
+#print axioms Uni61.core_edge
+#check @Uni61.core_subset
+#print axioms Uni61.core_subset
+#check @Uni61.wrap
+#print axioms Uni61.wrap
+#check @Uni61.oddLift
+#print axioms Uni61.oddLift
+#check @Uni61.evenLift
+#print axioms Uni61.evenLift
+#check @Uni61.Exact
+#print axioms Uni61.Exact
+#check @Uni61.Closed2
+#print axioms Uni61.Closed2
+#check @Uni61.combine
+#print axioms Uni61.combine
+#check @Uni61.strand
+#print axioms Uni61.strand
+#check @Uni61.strip
+#print axioms Uni61.strip
+#check @Uni61.stepEq
+#print axioms Uni61.stepEq
+#check @Uni61.stripExact
+#print axioms Uni61.stripExact
+#check @Uni61.active
+#print axioms Uni61.active
+#check @Uni61.splitExact
+#print axioms Uni61.splitExact
+#check @Uni61.Elim.put
+#print axioms Uni61.Elim.put
+#check @Uni61.Elim.sum_put
+#print axioms Uni61.Elim.sum_put
+#check @Uni61.Elim.sum_put_absent
+#print axioms Uni61.Elim.sum_put_absent
+#check @Uni61.Elim.shift
+#print axioms Uni61.Elim.shift
+#check @Uni61.Elim.shift_exact
+#print axioms Uni61.Elim.shift_exact
+#check @Uni61.Elim.shift_cover
+#print axioms Uni61.Elim.shift_cover
+#check @Uni61.Elim.shift_mono
+#print axioms Uni61.Elim.shift_mono
+#check @Uni61.Elim.Action
+#print axioms Uni61.Elim.Action
+#check @Uni61.Elim.Action.col
+#print axioms Uni61.Elim.Action.col
+#check @Uni61.Elim.Action.units
+#print axioms Uni61.Elim.Action.units
+#check @Uni61.Elim.Action.send
+#print axioms Uni61.Elim.Action.send
+#check @Uni61.Elim.Action.save
+#print axioms Uni61.Elim.Action.save
+#check @Uni61.Elim.Action.back
+#print axioms Uni61.Elim.Action.back
+#check @Uni61.Elim.Action.rows
+#print axioms Uni61.Elim.Action.rows
+#check @Uni61.Elim.Legal
+#print axioms Uni61.Elim.Legal
+#check @Uni61.Elim.Legal.mem
+#print axioms Uni61.Elim.Legal.mem
+#check @Uni61.Elim.nb_del
+#print axioms Uni61.Elim.nb_del
+#check @Uni61.Elim.nb_unchanged
+#print axioms Uni61.Elim.nb_unchanged
+#check @Uni61.Elim.forward_move
+#print axioms Uni61.Elim.forward_move
+#check @Uni61.Elim.Legal.forward
+#print axioms Uni61.Elim.Legal.forward
+#check @Uni61.Elim.Legal.bound
+#print axioms Uni61.Elim.Legal.bound
+#check @Uni61.Elim.Legal.missing
+#print axioms Uni61.Elim.Legal.missing
+#check @Uni61.Elim.Legal.backward
+#print axioms Uni61.Elim.Legal.backward
+#check @Uni61.Elim.Live
+#print axioms Uni61.Elim.Live
+#check @Uni61.Elim.all_ones
+#print axioms Uni61.Elim.all_ones
+#check @Uni61.Elim.Legal.live
+#print axioms Uni61.Elim.Legal.live
+#check @Uni61.Elim.reject_empty
+#print axioms Uni61.Elim.reject_empty
+#check @Uni61.Elim.idleCols
+#print axioms Uni61.Elim.idleCols
+#check @Uni61.Elim.leafRows
+#print axioms Uni61.Elim.leafRows
+#check @Uni61.Elim.singleRows
+#print axioms Uni61.Elim.singleRows
+#check @Uni61.Elim.leafCols
+#print axioms Uni61.Elim.leafCols
+#check @Uni61.Elim.First
+#print axioms Uni61.Elim.First
+#check @Uni61.Elim.first_min
+#print axioms Uni61.Elim.first_min
+#check @Uni61.Elim.Priority
+#print axioms Uni61.Elim.Priority
+#check @Uni61.Elim.unique_nb
+#print axioms Uni61.Elim.unique_nb
+#check @Uni61.Elim.mem_nb_singleton
+#print axioms Uni61.Elim.mem_nb_singleton
+#check @Uni61.Elim.row_degree
+#print axioms Uni61.Elim.row_degree
+#check @Uni61.Elim.col_degree
+#print axioms Uni61.Elim.col_degree
+#check @Uni61.Elim.Priority.legal
+#print axioms Uni61.Elim.Priority.legal
+#check @Uni61.Elim.Next
+#print axioms Uni61.Elim.Next
+#check @Uni61.Elim.choose
+#print axioms Uni61.Elim.choose
+#check @Uni61.Elim.Run
+#print axioms Uni61.Elim.Run
+#check @Uni61.Elim.Plan
+#print axioms Uni61.Elim.Plan
+#check @Uni61.Elim.plan
+#print axioms Uni61.Elim.plan
+#check @Uni61.Elim.charge
+#print axioms Uni61.Elim.charge
+#check @Uni61.Elim.forward
+#print axioms Uni61.Elim.forward
+#check @Uni61.Elim.recover
+#print axioms Uni61.Elim.recover
+#check @Uni61.Elim.Run.dense
+#print axioms Uni61.Elim.Run.dense
+#check @Uni61.Elim.Run.length
+#print axioms Uni61.Elim.Run.length
+#check @Uni61.Elim.Run.send
+#print axioms Uni61.Elim.Run.send
+#check @Uni61.Elim.Run.restore
+#print axioms Uni61.Elim.Run.restore
+#check @Uni61.Elim.Run.liftOpt
+#print axioms Uni61.Elim.Run.liftOpt
+#check @Uni61.Elim.First.unique
+#print axioms Uni61.Elim.First.unique
+#check @Uni61.Elim.nb_unique
+#print axioms Uni61.Elim.nb_unique
+#check @Uni61.Elim.Priority.unique
+#print axioms Uni61.Elim.Priority.unique
+#check @Uni61.Elim.Priority.not_dense
+#print axioms Uni61.Elim.Priority.not_dense
+#check @Uni61.Elim.Run.unique
+#print axioms Uni61.Elim.Run.unique
+#check @Uni61.Elim.Run.account
+#print axioms Uni61.Elim.Run.account
+#check @Uni61.Elim.Run.erased
+#print axioms Uni61.Elim.Run.erased
+#check @Uni61.Elim.Run.retained
+#print axioms Uni61.Elim.Run.retained
+#check @Uni61.Elim.Run.restore_retained
+#print axioms Uni61.Elim.Run.restore_retained
+#check @Uni61.Elim.Run.restore_erased
+#print axioms Uni61.Elim.Run.restore_erased
+#check @Uni61.Elim.Run.opt_iff
+#print axioms Uni61.Elim.Run.opt_iff
+#check @Uni61.Elim.Priority.single_deleted
+#print axioms Uni61.Elim.Priority.single_deleted
+#check @Uni61.Elim.Run.live
+#print axioms Uni61.Elim.Run.live
+#check @Uni61.Elim.emptyRows
+#print axioms Uni61.Elim.emptyRows
+#check @Uni61.Elim.Outcome
+#print axioms Uni61.Elim.Outcome
+#check @Uni61.Elim.start
+#print axioms Uni61.Elim.start
+#check @Uni61.Elim.start_live
+#print axioms Uni61.Elim.start_live
+#check @Uni61.Elim.Action.rows_subset
+#print axioms Uni61.Elim.Action.rows_subset
+#check @Uni61.Elim.Run.subsets
+#print axioms Uni61.Elim.Run.subsets
+#check @Uni61.Elim.Action.affected
+#print axioms Uni61.Elim.Action.affected
+#check @Uni61.Elim.Action.untouched
+#print axioms Uni61.Elim.Action.untouched
+#check @Uni61.Elim.saved
+#print axioms Uni61.Elim.saved
+#check @Uni61.Elim.Run.exact_cost
+#print axioms Uni61.Elim.Run.exact_cost
+#check @Uni61.reduce
+#print axioms Uni61.reduce
+
+#print Uni61.Claim
+#print Uni61.Verdict
+#print Uni61.Witnesses
