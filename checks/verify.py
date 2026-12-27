@@ -44,7 +44,7 @@ def main():
         priv=['Uni61.'+s for s in re.findall(r'^private (?:theorem|def|structure) (\w+)',src,re.M)]
         if priv:
             checks=''.join(f'#check @{n}\n#print axioms {n}\n' for n in priv)
-            audit(call(['lean','-j1','-DwarningAsError=true','--stdin'],src+'\n'+checks),priv)
+            audit(call(['lean','-j1','-DwarningAsError=true','--stdin'],src+'\n'+checks),['_private._stdin.0.'+n for n in priv])
     checks=Path('../checks/audit.txt').read_text()
     report=call(['lean','-j1','-DwarningAsError=true','--stdin'],checks)
     names=re.findall(r'^#print axioms (\S+)',checks,re.M)
